@@ -21,12 +21,12 @@ jobs:
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::533267262133:role/github-actions-deploy
-          aws-region: eu-north-1
+          role-to-assume: arn:aws:iam::974094875603:role/project2-production-github-deploy
+          aws-region: us-east-1
 
       - name: Sync site to S3
         run: |
-          aws s3 sync . s3://pravinmishradmi-site-production \
+          aws s3 sync . s3://project2-production-974094875603 \
             --delete \
             --exclude ".git/*" \
             --exclude ".github/*" \
@@ -39,5 +39,5 @@ jobs:
       - name: Invalidate CloudFront cache
         run: |
           aws cloudfront create-invalidation \
-            --distribution-id E3V6O6MRE2E21P \
+            --distribution-id EVQBQX31W753C \
             --paths "/*"

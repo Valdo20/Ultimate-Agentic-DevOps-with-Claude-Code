@@ -1,0 +1,7 @@
+# Local state and plans can contain sensitive values.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+crash*.log
